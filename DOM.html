@@ -1,0 +1,54 @@
+<!DOCTYPE html> 
+<html lang="en"> 
+<head> 
+<meta charset="UTF-8"> 
+<meta http-equiv="X-UA-Compatible" content="IE=edge"> 
+<meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+<title>Document</title> 
+</head> 
+<body> 
+
+<center> 
+<fieldset style="width: 50%; border-radius: 12px; box-shadow: 3px 6px 8px 
+green; margin-top: 10px; padding: 15px;"> 
+<form onsubmit="return validate()" id="form" action="welcome.html" 
+method="POST"> 
+<label id="label" style="color: red; visibility: hidden;">Invalid 
+Username</label> 
+Username<input type="text" id="user" name="username"><br><br> 
+<label id="lbl" style="color: red; visibility: hidden;">Invalid 
+password</label> 
+Password<input type="password" id="pass" name="password"><br><br> 
+<button type="submit" style="background-color: 
+aquamarine;">Save</button> 
+</form> 
+</fieldset> 
+</center> 
+
+<script> 
+function validate(){ 
+var username=document.getElementById('user'); 
+var password=document.getElementById('pass'); 
+if(username.value.trim()==""){ 
+
+username.style.border="0.1px solid red"; 
+document.getElementById("label").style.visibility="visible"; 
+return false; 
+}
+else if(password.value.trim()==""){ 
+ password.style.border="0.1px solid red"; 
+document.getElementById("lbl").style.visibility="visible"; 
+return false; 
+}
+else if(password.value.trim().length>5){ 
+password.style.border="0.1px solid red"; 
+document.getElementById("lbl").style.visibility="visible"; 
+return false; 
+} 
+
+else{ 
+return true; 
+} 
+} 
+</script> 
+</body></html> 

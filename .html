@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Science Learning Platform</title>
+  <!-- <link rel="stylesheet" href="style.css"> -->
+</head>
+<style>
+    body {
+  font-family: Arial;
+  margin: 0;
+  background: #f4f4f4;
+}
+
+/* Header */
+header {
+  background: #2c3e50;
+  color: white;
+  padding: 15px;
+  display: flex;
+  justify-content: space-between;
+}
+
+nav a {
+  color: white;
+  margin: 0 10px;
+  text-decoration: none;
+}
+
+/* Hero */
+.hero {
+  text-align: center;
+  padding: 40px;
+  background: #3498db;
+  color: white;
+}
+
+/* Layout */
+.container {
+  display: flex;
+}
+
+/* Sidebar */
+aside {
+  width: 25%;
+  background: #ecf0f1;
+  padding: 20px;
+}
+
+aside ul {
+  list-style: none;
+  padding: 0;
+}
+
+aside li {
+  padding: 10px;
+  cursor: pointer;
+  background: white;
+  margin-bottom: 5px;
+}
+
+/* Main */
+main {
+  width: 75%;
+  padding: 20px;
+  background: white;
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 10px;
+  background: #2c3e50;
+  color: white;
+}
+
+
+#quiz {
+  margin-top: 20px;
+  padding: 20px;
+  background: #f9f9f9;
+}
+
+#answers button {
+  display: block;
+  margin: 10px 0;
+  padding: 10px;
+  width: 100%;
+  cursor: pointer;
+}
+
+.correct {
+  background-color: #2ecc71;
+  color: white;
+}
+
+.wrong {
+  background-color: #e74c3c;
+  color: white;
+}
+</style>
+<body>
+
+  <!-- Header -->
+  <header>
+    <h1>Learn Science</h1>
+    <nav>
+      <a href="#">Math</a>
+      <a href="#">Physics</a>
+      <a href="#">Chemistry</a>
+      <a href="#">Biology</a>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <h2>Master Science Subjects Online</h2>
+    <p>Interactive lessons for Math, Physics, Chemistry & Biology</p>
+  </section>
+  <section id="quiz">
+    <h2>Quiz</h2>
+    <div id="question"></div>
+    <div id="answers"></div>
+    <button onclick="nextQuestion()">Next</button>
+    <h3 id="score"></h3>
+  </section>
+
+  <!-- Main Content -->
+  <div class="container">
+    
+    <!-- Sidebar -->
+    <aside>
+      <h3>Topics</h3>
+      <ul>
+        <li onclick="loadLesson('algebra')">Algebra</li>
+        <li onclick="loadLesson('mechanics')">Mechanics</li>
+        <li onclick="loadLesson('atoms')">Atoms</li>
+        <li onclick="loadLesson('cells')">Cells</li>
+      </ul>
+    </aside>
+
+    <!-- Lesson Area -->
+    <main id="lesson">
+      <h2>Welcome</h2>
+      <p>Select a topic to start learning.</p>
+    </main>
+
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2026 Learn Science Platform</p>
+  </footer>
+
+  <script>
+    function loadLesson(topic) {
+  const lesson = document.getElementById("lesson");
+
+  if (topic === "algebra") {
+    lesson.innerHTML = "<h2>Algebra</h2><p>Learn equations and variables.</p>";
+  } 
+  else if (topic === "mechanics") {
+    lesson.innerHTML = "<h2>Mechanics</h2><p>Study motion and forces.</p>";
+  } 
+  else if (topic === "atoms") {
+    lesson.innerHTML = "<h2>Atoms</h2><p>Understand atomic structure.</p>";
+  } 
+  else if (topic === "cells") {
+    lesson.innerHTML = "<h2>Cells</h2><p>Explore cell biology.</p>";
+  }
+}
+
+const quizData = [
+  {
+    question: "What is 2 + 2?",
+    answers: ["3", "4", "5"],
+    correct: 1
+  },
+  {
+    question: "What force pulls objects to Earth?",
+    answers: ["Magnetism", "Gravity", "Friction"],
+    correct: 1
+  },
+  {
+    question: "What is H2O?",
+    answers: ["Oxygen", "Hydrogen", "Water"],
+    correct: 2
+  }
+];
+
+let currentQuestion = 0;
+let score = 0;
+
+function loadQuestion() {
+  const q = quizData[currentQuestion];
+  document.getElementById("question").innerText = q.question;
+
+  const answersDiv = document.getElementById("answers");
+  answersDiv.innerHTML = "";
+
+  q.answers.forEach((answer, index) => {
+    const btn = document.createElement("button");
+    btn.innerText = answer;
+    btn.onclick = () => selectAnswer(index);
+    answersDiv.appendChild(btn);
+  });
+}
+
+function selectAnswer(index) {
+  const correctIndex = quizData[currentQuestion].correct;
+  const buttons = document.querySelectorAll("#answers button");
+
+  buttons.forEach((btn, i) => {
+    if (i === correctIndex) {
+      btn.classList.add("correct");
+    } else {
+      btn.classList.add("wrong");
+    }
+    btn.disabled = true;
+  });
+
+  if (index === correctIndex) {
+    score++;
+  }
+}
+
+function nextQuestion() {
+  currentQuestion++;
+
+  if (currentQuestion < quizData.length) {
+    loadQuestion();
+  } else {
+    document.getElementById("quiz").innerHTML =
+      `<h2>Quiz Finished</h2><p>Your Score: ${score}/${quizData.length}</p>`;
+  }
+}
+
+// Start quiz
+loadQuestion();
+  </script>
+</body>
+</html>
