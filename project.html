@@ -194,10 +194,10 @@ max-width: 300px;
 <h2>Main Courses</h2>
 
 <div class="course-list">
-<button><div class="card">Mathematics</div></button>
-<button><div class="card">Chemistry</div></button>
-<button><div class="card">Biology</div></button>
-<button><div class="card">Physics</div></button>
+<button onclick="goToMath()"><div class="card">Mathematics</div></button>
+<button onclick="goToChem()"><div class="card">Chemistry</div></button>
+<button onclick="goToBio()"><div class="card">Biology</div></button>
+<button onclick="goToPhy()"><div class="card">Physics</div></button>
 </div>
 </section>
 
@@ -256,7 +256,22 @@ document.getElementById("ca").innerText =
 "Do you want to create an account?";
 document.getElementById("ca").style.color = "red";
 }
+
+
+function goToMath(){
+  window.location.href = "math.html";
+}
+function goToChem(){
+  window.location.href = "chem.html";
+}
+function goToBio(){
+  window.location.href = "bio.html";
+}
+function goToPhy(){
+  window.location.href = "phy.html";
+}
 </script>
+
 
 </body>
 </html>

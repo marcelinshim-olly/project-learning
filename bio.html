@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Biology S1 - Interactive</title>
+
+<style>
+body {
+margin: 0;
+font-family: Arial;
+transition: 0.3s;
+}
+
+/* DARK MODE */
+body.dark {
+background: #121212;
+color: white;
+}
+
+/* HEADER */
+header {
+background: darkgreen;
+color: white;
+text-align: center;
+padding: 15px;
+}
+
+/* NAV */
+nav {
+background: green;
+display: flex;
+justify-content: center;
+gap: 40px;
+padding: 12px;
+position: sticky;
+top: 0;
+}
+
+nav a {
+color: yellow;
+text-decoration: none;
+font-weight: bold;
+}
+
+/* LAYOUT */
+.container {
+display: flex;
+height: calc(100vh - 120px);
+}
+
+/* LEFT */
+.left {
+width: 20%;
+background: green;
+color: white;
+padding: 15px;
+overflow-y: auto;
+}
+
+.left input {
+width: 100%;
+padding: 8px;
+margin-bottom: 10px;
+border-radius: 5px;
+border: none;
+}
+
+.left button {
+width: 100%;
+padding: 10px;
+margin: 5px 0;
+border: none;
+border-radius: 5px;
+cursor: pointer;
+}
+
+/* CENTER */
+.center {
+width: 60%;
+background: #f5f5f5;
+padding: 20px;
+overflow-y: auto;
+}
+
+body.dark .center {
+background: #1e1e1e;
+}
+
+.card {
+background: white;
+padding: 15px;
+margin-bottom: 15px;
+border-radius: 10px;
+cursor: pointer;
+}
+
+body.dark .card {
+background: #2a2a2a;
+}
+
+.card.active {
+border-left: 5px solid green;
+}
+
+/* RIGHT */
+.right {
+width: 20%;
+background: #eee;
+padding: 15px;
+overflow-y: auto;
+}
+
+body.dark .right {
+background: #2a2a2a;
+}
+
+.tag {
+background: green;
+color: white;
+padding: 5px;
+border-radius: 5px;
+display: inline-block;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🌱 Biology S1</h1>
+</header>
+
+<nav>
+<a href="project.html">Home</a>
+</nav>
+
+<div class="container">
+
+<!-- LEFT -->
+<div class="left">
+
+<h3>🔍 Search</h3>
+<input type="text" id="search" onkeyup="searchLesson()" placeholder="Search topic...">
+
+<h3>🔥 Recent</h3>
+<button onclick="openLesson('Cells')">Cells</button>
+<button onclick="openLesson('Nutrition')">Nutrition</button>
+<button onclick="openLesson('Respiration')">Respiration</button>
+<button onclick="openLesson('Reproduction')">Reproduction</button>
+
+<h3>⚙ Settings</h3>
+<button onclick="toggleDark()">Dark Mode</button>
+<button onclick="resetView()">Reset</button>
+
+</div>
+
+<!-- CENTER -->
+<div class="center">
+
+<div class="card" data-title="Cells" onclick="openLesson('Cells')">
+<h2>Cells</h2>
+<p>Cell is the basic unit of life.</p>
+<p>Example: Plant cell, Animal cell</p>
+</div>
+
+<div class="card" data-title="Nutrition" onclick="openLesson('Nutrition')">
+<h2>Nutrition</h2>
+<p>Process by which organisms get food.</p>
+<p>Plants → photosynthesis</p>
+<p>Animals → feeding</p>
+</div>
+
+<div class="card" data-title="Respiration" onclick="openLesson('Respiration')">
+<h2>Respiration</h2>
+<p>Process of releasing energy from food.</p>
+<p>Oxygen is used</p>
+</div>
+
+<div class="card" data-title="Reproduction" onclick="openLesson('Reproduction')">
+<h2>Reproduction</h2>
+<p>Process of producing new organisms.</p>
+<p>Types: Sexual & Asexual</p>
+</div>
+
+<div class="card" data-title="LivingThings" onclick="openLesson('LivingThings')">
+<h2>Characteristics of Living Things</h2>
+<p>✔ Movement</p>
+<p>✔ Growth</p>
+<p>✔ Respiration</p>
+<p>✔ Reproduction</p>
+</div>
+
+</div>
+
+<!-- RIGHT -->
+<div class="right">
+
+<span class="tag">S1 Biology</span>
+
+<h3>💡 Tips</h3>
+<p>✔ Draw diagrams</p>
+<p>✔ Understand processes</p>
+
+<h3>📊 Progress</h3>
+<p>Cells: 50%</p>
+<p>Nutrition: 40%</p>
+
+</div>
+
+</div>
+
+<script>
+
+function openLesson(name){
+document.querySelectorAll(".card").forEach(card=>{
+card.classList.remove("active");
+
+if(card.dataset.title === name){
+card.classList.add("active");
+card.scrollIntoView({behavior:"smooth"});
+}
+});
+}
+
+function searchLesson(){
+let value = document.getElementById("search").value.toLowerCase();
+
+document.querySelectorAll(".card").forEach(card=>{
+card.style.display =
+card.innerText.toLowerCase().includes(value)
+? "block" : "none";
+});
+}
+
+function toggleDark(){
+document.body.classList.toggle("dark");
+}
+
+function resetView(){
+document.getElementById("search").value="";
+document.querySelectorAll(".card").forEach(c=>{
+c.style.display="block";
+c.classList.remove("active");
+});
+}
+
+</script>
+
+</body>
+</html>

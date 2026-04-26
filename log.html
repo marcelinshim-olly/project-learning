@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login System</title>
+
+<style>
+body {
+font-family: Arial;
+background: #f5f5f5;
+display: flex;
+justify-content: center;
+align-items: center;
+height: 100vh;
+margin: 0;
+}
+
+.box {
+background: white;
+padding: 30px;
+border-radius: 10px;
+width: 300px;
+text-align: center;
+box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+input {
+width: 90%;
+padding: 10px;
+margin: 10px 0;
+}
+
+button {
+width: 100%;
+padding: 10px;
+background: blue;
+color: white;
+border: none;
+cursor: pointer;
+}
+
+.switch {
+color: blue;
+cursor: pointer;
+margin-top: 10px;
+display: block;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+<h2 id="title">Login</h2>
+
+<input type="text" id="username" placeholder="Username">
+<input type="password" id="password" placeholder="Password">
+
+<button onclick="submitForm()">Submit</button>
+
+<span class="switch" onclick="toggleMode()">Create Account</span>
+
+<p id="msg"></p>
+
+</div>
+
+<script>
+
+let isLogin = true;
+
+/* SWITCH LOGIN / REGISTER */
+function toggleMode(){
+isLogin = !isLogin;
+
+document.getElementById("title").innerText =
+isLogin ? "Login" : "Create Account";
+
+document.querySelector(".switch").innerText =
+isLogin ? "Create Account" : "Back to Login";
+}
+
+/* SUBMIT */
+function submitForm(){
+let user = document.getElementById("username").value;
+let pass = document.getElementById("password").value;
+
+if(user === "" || pass === ""){
+document.getElementById("msg").innerText = "Fill all fields";
+return;
+}
+
+/* GET USERS */
+let users = JSON.parse(localStorage.getItem("users")) || {};
+
+/* REGISTER */
+if(!isLogin){
+if(users[user]){
+document.getElementById("msg").innerText = "User already exists";
+}else{
+users[user] = pass;
+localStorage.setItem("users", JSON.stringify(users));
+document.getElementById("msg").innerText = "Account created ✔";
+}
+}
+
+/* LOGIN */
+else{
+if(users[user] && users[user] === pass){
+localStorage.setItem("currentUser", user);
+document.getElementById("msg").innerText = "Login success ✔";
+
+setTimeout(()=>{
+window.location.href = "project.html";
+},1000);
+
+}else{
+document.getElementById("msg").innerText = "Invalid login";
+}
+}
+
+}
+
+</script>
+
+</body>
+</html>

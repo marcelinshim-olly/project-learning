@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Math S1 - Interactive</title>
+
+<style>
+body {
+margin: 0;
+font-family: Arial;
+transition: 0.3s;
+}
+
+/* DARK MODE */
+body.dark {
+background: #121212;
+color: white;
+}
+
+/* HEADER */
+header {
+background: blue;
+color: white;
+text-align: center;
+padding: 15px;
+}
+
+/* NAV */
+nav {
+background: rgb(83,83,255);
+display: flex;
+justify-content: center;
+gap: 40px;
+padding: 12px;
+position: sticky;
+top: 0;
+}
+
+nav a {
+color: greenyellow;
+text-decoration: none;
+font-weight: bold;
+}
+
+/* LAYOUT */
+.container {
+display: flex;
+height: calc(100vh - 120px);
+}
+
+/* LEFT */
+.left {
+width: 20%;
+background: rgb(83,83,255);
+color: white;
+padding: 15px;
+overflow-y: auto;
+}
+
+.left input {
+width: 100%;
+padding: 8px;
+margin-bottom: 10px;
+border-radius: 5px;
+border: none;
+}
+
+.left button {
+width: 100%;
+padding: 10px;
+margin: 5px 0;
+border: none;
+border-radius: 5px;
+cursor: pointer;
+}
+
+/* CENTER */
+.center {
+width: 60%;
+background: #f5f5f5;
+padding: 20px;
+overflow-y: auto;
+}
+
+body.dark .center {
+background: #1e1e1e;
+}
+
+.card {
+background: white;
+padding: 15px;
+margin-bottom: 15px;
+border-radius: 10px;
+cursor: pointer;
+}
+
+body.dark .card {
+background: #2a2a2a;
+}
+
+.card.active {
+border-left: 5px solid blue;
+}
+
+/* RIGHT */
+.right {
+width: 20%;
+background: #eee;
+padding: 15px;
+overflow-y: auto;
+}
+
+body.dark .right {
+background: #2a2a2a;
+}
+
+.tag {
+background: blue;
+color: white;
+padding: 5px;
+border-radius: 5px;
+display: inline-block;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🎓 Mathematics S1</h1>
+</header>
+
+<nav>
+<a href="project.html">Home</a>
+</nav>
+
+<div class="container">
+
+<!-- LEFT -->
+<div class="left">
+
+<h3>🔍 Search</h3>
+<input type="text" id="search" onkeyup="searchLesson()" placeholder="Search...">
+
+<h3>🔥 Recent</h3>
+<button onclick="openLesson('Algebra')">Algebra</button>
+<button onclick="openLesson('Fractions')">Fractions</button>
+<button onclick="openLesson('Geometry')">Geometry</button>
+<button onclick="openLesson('Solving')">Solving</button>
+
+<h3>⚙ Settings</h3>
+<button onclick="toggleDark()">Dark Mode</button>
+<button onclick="resetView()">Reset</button>
+
+<hr>
+
+<h3>🧠 Solve x</h3>
+<input type="text" id="eq" placeholder="e.g x+5=10">
+<button onclick="solveX()">Solve</button>
+<p id="answer"></p>
+
+</div>
+
+<!-- CENTER -->
+<div class="center">
+
+<div class="card" data-title="Algebra" onclick="openLesson('Algebra')">
+<h2>Algebra Basics</h2>
+<p>x + 3 = 7 → x = 4</p>
+</div>
+
+<div class="card" data-title="Fractions" onclick="openLesson('Fractions')">
+<h2>Fractions</h2>
+<p>1/2 + 1/2 = 1</p>
+</div>
+
+<div class="card" data-title="Geometry" onclick="openLesson('Geometry')">
+<h2>Geometry</h2>
+<p>Area = length × width</p>
+</div>
+
+<div class="card" data-title="Integers" onclick="openLesson('Integers')">
+<h2>Integers</h2>
+<p>-3 + 5 = 2</p>
+</div>
+
+<!-- SOLVING TOPIC -->
+<div class="card" data-title="Solving" onclick="openLesson('Solving')">
+
+<h2>Solving Unknown Values (Find x)</h2>
+
+<p>Solving means finding the value of x.</p>
+
+<h3>Example 1</h3>
+<p>x + 5 = 10 → x = 5</p>
+
+<h3>Example 2</h3>
+<p>x - 3 = 7 → x = 10</p>
+
+<h3>Example 3</h3>
+<p>2x = 10 → x = 5</p>
+
+<hr>
+
+<h3>Try</h3>
+<p>x + 8 = 15 → x = ?</p>
+
+</div>
+
+</div>
+
+<!-- RIGHT -->
+<div class="right">
+
+<span class="tag">S1 Math</span>
+
+<h3>💡 Tips</h3>
+<p>✔ Practice daily</p>
+<p>✔ Understand steps</p>
+
+<h3>📊 Progress</h3>
+<p>Algebra: 60%</p>
+<p>Fractions: 70%</p>
+
+</div>
+
+</div>
+
+<script>
+
+function openLesson(name){
+document.querySelectorAll(".card").forEach(card=>{
+card.classList.remove("active");
+
+if(card.dataset.title === name){
+card.classList.add("active");
+card.scrollIntoView({behavior:"smooth"});
+}
+});
+}
+
+function searchLesson(){
+let value = document.getElementById("search").value.toLowerCase();
+
+document.querySelectorAll(".card").forEach(card=>{
+card.style.display =
+card.innerText.toLowerCase().includes(value)
+? "block" : "none";
+});
+}
+
+function toggleDark(){
+document.body.classList.toggle("dark");
+}
+
+function resetView(){
+document.getElementById("search").value="";
+document.querySelectorAll(".card").forEach(c=>{
+c.style.display="block";
+c.classList.remove("active");
+});
+}
+
+/* SOLVER */
+function solveX(){
+let eq = document.getElementById("eq").value;
+let result = document.getElementById("answer");
+
+if(eq.includes("x+")){
+let parts = eq.split("=");
+let right = Number(parts[1]);
+let num = Number(parts[0].split("+")[1]);
+result.innerText = "x = " + (right - num);
+}
+else if(eq.includes("x-")){
+let parts = eq.split("=");
+let right = Number(parts[1]);
+let num = Number(parts[0].split("-")[1]);
+result.innerText = "x = " + (right + num);
+}
+else if(eq.includes("2x")){
+let parts = eq.split("=");
+let right = Number(parts[1]);
+result.innerText = "x = " + (right / 2);
+}
+else{
+result.innerText = "Try simple equation";
+}
+}
+
+</script>
+
+</body>
+</html>
